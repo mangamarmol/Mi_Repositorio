@@ -2,13 +2,6 @@
 
 ## Block A — Backend
 
-### §APP2 Esqueleto Spring Boot
-
-Proyecto en `api/` (Maven, Java 21, Spring Boot 3) con web, validation, data-jpa,
-flyway, actuator y el driver de PostgreSQL. La conexión se lee de variables de entorno
-con los mismos nombres que `.env.example`. Hecho cuando `./mvnw spring-boot:run` contra
-el postgres del compose responde `UP` en `/actuator/health` y `./mvnw test` pasa.
-
 ### §APP3 Migración Flyway V1 de usuarios
 
 `V1__crear_tabla_usuarios.sql` con `id` (uuid), `nombre`, `apellidos`, `email` con

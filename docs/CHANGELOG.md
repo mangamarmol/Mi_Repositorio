@@ -2,6 +2,9 @@
 
 ## Block A — Backend
 
+- ✅ **APP2** **No existe la aplicación Spring Boot que sirva la API de registro** — La API Spring Boot 3.5 arranca contra el PostgreSQL del compose y responde UP en /actuator/health.
+  checked **La API arranca contra el postgres del compose y su health check responde UP** mvnw spring-boot:run con .env cargado responde status UP en /actuator/health y mvnw package pasa los tests.
+
 ## Block B — Frontend
 
 ## Block C — Entorno y entrega

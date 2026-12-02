@@ -6,18 +6,22 @@
 <!-- Qué hace el proyecto y para quién, en 2-3 líneas. -->
 
 ## Stack
-<!-- Lenguajes, frameworks, base de datos (p. ej. PostgreSQL en Docker), etc. -->
+- API: Java 21, Spring Boot 3.5 (web, validation, data-jpa, Flyway, actuator), Maven Wrapper.
+- Base de datos: PostgreSQL 16 en docker compose.
 
 ## Estructura
-<!-- Carpetas principales y qué contiene cada una. -->
+- `api/`: API Spring Boot (paquete `com.proyecto2.api`).
+- `docs/`: roadmap, changelog y diseño, gobernados por roadkeep (no editar a mano).
+- `docker-compose.yml`, `.env.example`: entorno local.
 
 ## Comandos
 <!-- Rellenar cuando existan. -->
 - Instalar dependencias: `...`
 - Base de datos local: `cp .env.example .env` (primera vez) y `docker compose up -d postgres`
   (PostgreSQL 16 con healthcheck; datos en el volumen `pgdata`)
-- Arrancar en local: `...`
-- Tests: `...`
+- Cargar variables (bash, desde la raíz): `set -a; . ./.env; set +a`. Spring no lee `.env` por sí solo.
+- Arrancar la API: `cd api && ./mvnw spring-boot:run` → `http://localhost:8080/actuator/health`
+- Tests y build: `cd api && ./mvnw package` (los tests necesitan el postgres del compose levantado)
 - Lint / formato: `...`
 
 ## Docker

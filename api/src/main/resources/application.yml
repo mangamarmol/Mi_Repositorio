@@ -1,0 +1,24 @@
+# Configuración de la API. La conexión se lee de las mismas variables que .env.example.
+
+spring:
+  application:
+    name: api
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:app}
+    username: ${POSTGRES_USER:app}
+    # Sin valor por defecto: si falta la variable, el arranque falla en vez de usar una contraseña de ejemplo.
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    # El esquema lo gestiona Flyway; Hibernate solo comprueba que las entidades encajan.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    # Aún no hay migraciones (llegan con APP3); no es un error.
+    fail-on-missing-locations: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -2,8 +2,7 @@
 
 ## Block A — Backend
 
-- 📋 **APP2** (deps: APP1 ✅) **No existe la aplicación Spring Boot que sirva la API de registro** — Hace falta un esqueleto que arranque, conecte a PostgreSQL y exponga un health check antes de añadir lógica de negocio. → §APP2
-- 📋 **APP3** (deps: APP2) **La base de datos no tiene tabla donde guardar los usuarios registrados** — El esquema debe versionarse con Flyway desde el primer cambio para que cualquier entorno se reconstruya igual. → §APP3
+- 📋 **APP3** (deps: APP2 ✅) **La base de datos no tiene tabla donde guardar los usuarios registrados** — El esquema debe versionarse con Flyway desde el primer cambio para que cualquier entorno se reconstruya igual. → §APP3
 - 📋 **APP4** (deps: APP3) **Un visitante no puede darse de alta: la API no acepta registros** — Es el caso de uso central del producto y lo que el formulario público necesita para funcionar. → §APP4
 - 📋 **APP6** (deps: APP4) **Un email repetido o un dato inválido devuelve un error genérico que el formulario no puede mostrar** — El frontend necesita códigos y cuerpos de error estables para explicar al usuario qué campo corregir. → §APP6
 - 📋 **APP7** (deps: APP6) **Nada comprueba el registro contra un PostgreSQL real con las migraciones aplicadas** — Los tests con mocks no detectan fallos de migración, del índice único ni de mapeo JPA, que son los riesgos reales de esta API. → §APP7
@@ -22,7 +21,7 @@
 ## Block C — Entorno y entrega
 
 - 📋 **APP5** (deps: APP1 ✅) **No hay servidor de identidad con el que autenticar a los administradores** — El área de administración y la protección de la API dependen de un Keycloak reproducible con realm, cliente y rol ya configurados. → §APP5
-- 📋 **APP16** (deps: APP2, APP10) **La API y el frontend solo se ejecutan desde el entorno de desarrollo, no como contenedores** — Para levantarlo todo con docker compose, cada aplicación necesita una imagen propia construida de forma reproducible. → §APP16
+- 📋 **APP16** (deps: APP2 ✅, APP10) **La API y el frontend solo se ejecutan desde el entorno de desarrollo, no como contenedores** — Para levantarlo todo con docker compose, cada aplicación necesita una imagen propia construida de forma reproducible. → §APP16
 - 📋 **APP17** (deps: APP16, APP5) **El sistema completo no arranca con un solo docker compose up en un equipo limpio** — Es el criterio de entrega del proyecto: base de datos, Keycloak, API y frontend deben arrancar en orden y quedar listos sin pasos manuales. → §APP17
 
 ## Non-goals
