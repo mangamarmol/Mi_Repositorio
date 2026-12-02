@@ -5,3 +5,5 @@ CLAUDE.local.md
 # Secretos
 .env
 .env.*
+# La plantilla sí se versiona.
+!.env.example

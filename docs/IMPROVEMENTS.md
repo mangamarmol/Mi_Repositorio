@@ -102,14 +102,6 @@ cuando hay tests de componente para confirmar, cancelar y error.
 
 ## Block C — Entorno y entrega
 
-### §APP1 PostgreSQL en docker compose
-
-Primer commit del entorno: un `docker-compose.yml` con el servicio `postgres` (imagen
-fija, volumen con nombre, healthcheck con `pg_isready`) y un `.env.example` con usuario,
-contraseña y nombre de base de datos. El `.env` real queda en `.gitignore`. Hecho cuando
-`docker compose up -d postgres` deja el contenedor en estado healthy y se puede conectar
-con `psql`.
-
 ### §APP5 Keycloak en docker compose
 
 Servicio `keycloak` en el compose (modo `start-dev`, base de datos propia en el mismo

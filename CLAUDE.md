@@ -14,6 +14,8 @@
 ## Comandos
 <!-- Rellenar cuando existan. -->
 - Instalar dependencias: `...`
+- Base de datos local: `cp .env.example .env` (primera vez) y `docker compose up -d postgres`
+  (PostgreSQL 16 con healthcheck; datos en el volumen `pgdata`)
 - Arrancar en local: `...`
 - Tests: `...`
 - Lint / formato: `...`
