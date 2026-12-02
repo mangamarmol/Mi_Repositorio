@@ -3,5 +3,16 @@
   "permissions": {
     "allow": [],
     "deny": []
+  },
+  "extraKnownMarketplaces": {
+    "alegauss": {
+      "source": {
+        "source": "github",
+        "repo": "alegauss/roadkeep"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "roadkeep@alegauss": true
   }
 }
